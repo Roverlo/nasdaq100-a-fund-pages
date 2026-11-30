@@ -18091,14 +18091,14 @@
       "funds": {
         "019441": {
           "name": "万家",
-          "rating": "A",
-          "score": 73.9,
+          "rating": "B",
+          "score": 56.1,
           "status": "定投中"
         },
         "040046": {
           "name": "华安",
           "rating": "C",
-          "score": 54.7,
+          "score": 47.9,
           "status": "定投中"
         },
         "000834": {
@@ -18110,85 +18110,85 @@
         "539001": {
           "name": "建信",
           "rating": "C",
-          "score": 57.0,
+          "score": 43.9,
           "status": "定投中"
         },
         "018966": {
           "name": "汇添富",
-          "rating": "D",
-          "score": 39.7,
+          "rating": "C",
+          "score": 36.0,
           "status": "定投中"
         },
         "016452": {
           "name": "南方",
           "rating": "B",
-          "score": 72.1,
+          "score": 59.1,
           "status": "定投中"
         },
         "270042": {
           "name": "广发",
           "rating": "C",
-          "score": 41.3,
+          "score": 36.0,
           "status": "定投中"
         },
         "019172": {
           "name": "摩根",
           "rating": "B",
-          "score": 72.4,
+          "score": 55.4,
           "status": "定投中"
         },
         "019547": {
           "name": "招商",
           "rating": "A",
-          "score": 77.9,
+          "score": 59.9,
           "status": "定投中"
         },
         "019736": {
           "name": "宝盈",
           "rating": "B",
-          "score": 66.3,
+          "score": 53.1,
           "status": "定投中"
         },
         "019524": {
           "name": "华泰柏瑞",
           "rating": "B",
-          "score": 72.4,
+          "score": 57.3,
           "status": "定投中"
         },
         "018043": {
           "name": "天弘",
           "rating": "A",
-          "score": 73.3,
+          "score": 59.6,
           "status": "候选"
         },
         "016055": {
           "name": "博时",
-          "rating": "S",
-          "score": 83.0,
+          "rating": "A",
+          "score": 64.7,
           "status": "候选"
         },
         "016532": {
           "name": "嘉实",
           "rating": "S",
-          "score": 86.4,
+          "score": 88.4,
           "status": "候选"
         },
         "015299": {
           "name": "华夏",
-          "rating": "B",
-          "score": 59.9,
+          "rating": "A",
+          "score": 62.8,
           "status": "候选"
         },
         "161130": {
           "name": "易方达",
-          "rating": "A",
-          "score": 79.3,
+          "rating": "S",
+          "score": 84.1,
           "status": "候选"
         },
         "160213": {
           "name": "国泰",
-          "rating": "C",
-          "score": 43.3,
+          "rating": "D",
+          "score": 35.2,
           "status": "候选"
         }
       },
