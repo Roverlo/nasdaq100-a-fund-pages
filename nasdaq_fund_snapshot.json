@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05T06:34:57+08:00",
+  "generated_at": "2026-12-05T16:35:18+08:00",
   "source_health": {
     "fund_count": 17,
     "checks": {
@@ -276,7 +276,7 @@
       "day_change": 0.81,
       "tracking_index": "纳斯达克100指数",
       "tracking_error": 2.26,
-      "tracking_avg_error": 2.37,
+      "tracking_avg_error": 2.38,
       "tracking_error_date": "2026-12-03",
       "free_after_days": 30,
       "redemption_rules": [
@@ -331,7 +331,7 @@
       "day_change": 0.86,
       "tracking_index": "纳斯达克100指数",
       "tracking_error": 0.98,
-      "tracking_avg_error": 2.37,
+      "tracking_avg_error": 2.38,
       "tracking_error_date": "2026-12-03",
       "free_after_days": 7,
       "redemption_rules": [
@@ -381,7 +381,7 @@
       "day_change": 0.76,
       "tracking_index": "纳斯达克100指数",
       "tracking_error": 1.03,
-      "tracking_avg_error": 2.37,
+      "tracking_avg_error": 2.38,
       "tracking_error_date": "2026-12-03",
       "free_after_days": 730,
       "redemption_rules": [
@@ -439,7 +439,7 @@
       "day_change": 0.88,
       "tracking_index": "纳斯达克100指数",
       "tracking_error": 2.26,
-      "tracking_avg_error": 2.37,
+      "tracking_avg_error": 2.38,
       "tracking_error_date": "2026-12-03",
       "free_after_days": 90,
       "redemption_rules": [
@@ -497,7 +497,7 @@
       "day_change": 0.81,
       "tracking_index": "纳斯达克100指数",
       "tracking_error": 1.74,
-      "tracking_avg_error": 2.37,
+      "tracking_avg_error": 2.38,
       "tracking_error_date": "2026-12-03",
       "free_after_days": 7,
       "redemption_rules": [
@@ -547,7 +547,7 @@
       "day_change": 0.81,
       "tracking_index": "纳斯达克100指数",
       "tracking_error": 1.48,
-      "tracking_avg_error": 2.37,
+      "tracking_avg_error": 2.38,
       "tracking_error_date": "2026-12-03",
       "free_after_days": 7,
       "redemption_rules": [
@@ -628,7 +628,7 @@
       "day_change": 0.86,
       "tracking_index": "纳斯达克100指数",
       "tracking_error": 1.01,
-      "tracking_avg_error": 2.37,
+      "tracking_avg_error": 2.38,
       "tracking_error_date": "2026-12-03",
       "free_after_days": 730,
       "redemption_rules": [
@@ -686,7 +686,7 @@
       "day_change": 0.79,
       "tracking_index": "纳斯达克100指数",
       "tracking_error": 2.34,
-      "tracking_avg_error": 2.37,
+      "tracking_avg_error": 2.38,
       "tracking_error_date": "2026-12-03",
       "free_after_days": 7,
       "redemption_rules": [
@@ -736,7 +736,7 @@
       "day_change": 0.86,
       "tracking_index": "纳斯达克100指数",
       "tracking_error": 1.98,
-      "tracking_avg_error": 2.37,
+      "tracking_avg_error": 2.38,
       "tracking_error_date": "2026-12-03",
       "free_after_days": 7,
       "redemption_rules": [
@@ -786,7 +786,7 @@
       "day_change": 0.81,
       "tracking_index": "纳斯达克100指数",
       "tracking_error": 1.82,
-      "tracking_avg_error": 2.37,
+      "tracking_avg_error": 2.38,
       "tracking_error_date": "2026-12-03",
       "free_after_days": 7,
       "redemption_rules": [
@@ -836,7 +836,7 @@
       "day_change": 0.81,
       "tracking_index": "纳斯达克100指数",
       "tracking_error": 1.67,
-      "tracking_avg_error": 2.37,
+      "tracking_avg_error": 2.38,
       "tracking_error_date": "2026-12-03",
       "free_after_days": 30,
       "redemption_rules": [
@@ -890,7 +890,7 @@
       "day_change": 0.81,
       "tracking_index": "纳斯达克100指数",
       "tracking_error": 1.57,
-      "tracking_avg_error": 2.37,
+      "tracking_avg_error": 2.38,
       "tracking_error_date": "2026-12-03",
       "free_after_days": 365,
       "redemption_rules": [
@@ -948,7 +948,7 @@
       "day_change": 0.81,
       "tracking_index": "纳斯达克100指数",
       "tracking_error": 1.58,
-      "tracking_avg_error": 2.37,
+      "tracking_avg_error": 2.38,
       "tracking_error_date": "2026-12-03",
       "free_after_days": 7,
       "redemption_rules": [
@@ -998,7 +998,7 @@
       "day_change": 0.81,
       "tracking_index": "纳斯达克100指数",
       "tracking_error": 1.6,
-      "tracking_avg_error": 2.37,
+      "tracking_avg_error": 2.38,
       "tracking_error_date": "2026-12-03",
       "free_after_days": 30,
       "redemption_rules": [
@@ -1052,7 +1052,7 @@
       "day_change": 0.89,
       "tracking_index": "纳斯达克100指数",
       "tracking_error": 2.5,
-      "tracking_avg_error": 2.37,
+      "tracking_avg_error": 2.38,
       "tracking_error_date": "2026-12-03",
       "free_after_days": 7,
       "redemption_rules": [
@@ -1102,7 +1102,7 @@
       "day_change": 0.85,
       "tracking_index": "纳斯达克100指数",
       "tracking_error": 1.54,
-      "tracking_avg_error": 2.37,
+      "tracking_avg_error": 2.38,
       "tracking_error_date": "2026-12-03",
       "free_after_days": 730,
       "redemption_rules": [
@@ -1160,7 +1160,7 @@
       "day_change": 0.85,
       "tracking_index": "纳斯达克100指数",
       "tracking_error": 1.1,
-      "tracking_avg_error": 2.37,
+      "tracking_avg_error": 2.38,
       "tracking_error_date": "2026-12-03",
       "free_after_days": 730,
       "redemption_rules": [
