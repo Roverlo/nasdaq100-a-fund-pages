@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T23:07:12+08:00",
+  "generated_at": "2026-12-13T13:57:47+08:00",
   "source_health": {
     "fund_count": 17,
     "checks": {
@@ -235,8 +235,8 @@
   "tracking_plan": {
     "schema_version": 2,
     "file": "portfolio_tracking.json",
-    "record_count": 173,
-    "latest_date": "2026-12-12",
+    "record_count": 174,
+    "latest_date": "2026-12-13",
     "refresh_policy": "GitHub Actions refreshes the main data three times per Beijing day; portfolio_tracking.json upserts today's record and appends only when the Beijing date changes.",
     "refresh_times_beijing": [
       "08:45",
