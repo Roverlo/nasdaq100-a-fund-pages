@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T06:38:30+08:00",
+  "generated_at": "2026-12-17T14:40:48+08:00",
   "source_health": {
     "fund_count": 17,
     "checks": {
@@ -502,7 +502,7 @@
     },
     {
       "code": "270042",
-      "name": "广发纳斯达克100ETF联接人民币(QDII)A",
+      "name": "广发纳指100ETF联接人民币(QDII)A",
       "status": "定投中",
       "holding_horizon": "long",
       "holding_horizon_text": "长期持有",
