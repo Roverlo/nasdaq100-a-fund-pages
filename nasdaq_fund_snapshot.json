@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T00:00:37+08:00",
+  "generated_at": "2026-12-24T04:42:32+08:00",
   "source_health": {
     "fund_count": 17,
     "checks": {
@@ -615,7 +615,7 @@
       "holding_horizon": "long",
       "holding_horizon_text": "长期持有",
       "investing_tier": "S",
-      "investing_score": 78.4,
+      "investing_score": 78.3,
       "investing_rank": 2,
       "subscription_status": "暂停申购",
       "subscription_status_raw": "暂停申购(单日投资上限10元)",
@@ -638,7 +638,7 @@
       "three_year": -9.53,
       "day_change": -1.13,
       "tracking_index": "纳斯达克100指数",
-      "tracking_error": 2.03,
+      "tracking_error": 2.04,
       "tracking_avg_error": 2.38,
       "tracking_error_date": "2026-12-22",
       "free_after_days": 7,
@@ -1039,7 +1039,7 @@
       "holding_horizon": "long",
       "holding_horizon_text": "长期持有",
       "investing_tier": "C",
-      "investing_score": 43.1,
+      "investing_score": 43.0,
       "investing_rank": 15,
       "subscription_status": "允许申购",
       "subscription_status_raw": "限大额(单日投资上限10元)",
@@ -1062,7 +1062,7 @@
       "three_year": -11.17,
       "day_change": -1.2,
       "tracking_index": "纳斯达克100指数",
-      "tracking_error": 1.1,
+      "tracking_error": 1.11,
       "tracking_avg_error": 2.38,
       "tracking_error_date": "2026-12-22",
       "free_after_days": 730,
