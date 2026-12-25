@@ -1308,6 +1308,38 @@ def source_confidence_label(confidence: str) -> str:
     return SOURCE_CONFIDENCE_LABELS.get(confidence, confidence or "待核验")
 
 
+class InvalidBaseData(ValueError):
+    """The base endpoint returned no usable fund data."""
+
+
+def fetch_base_data(code: str) -> dict:
+    url = (
+        "https://fundmobapi.eastmoney.com/FundMApi/FundBaseTypeInformation.ashx"
+        f"?FCODE={code}&deviceid=Wap&plat=Wap&product=EFund&version=2.0.0"
+    )
+    # One bounded retry loop covers both transport failures and invalid responses.
+    # fetch_text normally retries network errors itself; disable nested retries here.
+    for attempt in range(5):
+        try:
+            payload = first_json_object(fetch_text(url, attempts=1))
+            data = payload.get("Datas") if isinstance(payload, dict) else None
+            if not isinstance(data, dict) or not data:
+                raise InvalidBaseData("missing or empty Datas")
+            if not all(isinstance(data.get(key), str) and data[key].strip()
+                       for key in ("SHORTNAME", "SGZT")):
+                raise InvalidBaseData("missing fund name or subscription status")
+            return data
+        except (URLError, TimeoutError, json.JSONDecodeError, OSError, InvalidBaseData) as exc:
+            print(
+                f"base_data {code}: attempt {attempt + 1}/5 failed ({type(exc).__name__})",
+                file=sys.stderr, flush=True,
+            )
+            if attempt == 4:
+                raise
+            time.sleep(2 ** attempt)
+    raise AssertionError("unreachable")
+
+
 def fetch_fund(code: str, direct_limit_overrides: dict[str, dict]) -> Fund:
     fallback = FALLBACK[code]
     notes: list[str] = []
@@ -1335,12 +1367,7 @@ def fetch_fund(code: str, direct_limit_overrides: dict[str, dict]) -> Fund:
         direct_confidence = direct_limit_confidence(override)
 
     try:
-        base_url = (
-            "https://fundmobapi.eastmoney.com/FundMApi/FundBaseTypeInformation.ashx"
-            f"?FCODE={code}&deviceid=Wap&plat=Wap&product=EFund&version=2.0.0"
-        )
-        base = first_json_object(fetch_text(base_url))
-        data = base.get("Datas") or {}
+        data = fetch_base_data(code)
         values["name"] = data.get("SHORTNAME") or values["name"]
         sgzt = data.get("SGZT") or ""
         values["subscription_status_raw"] = sgzt
@@ -1356,7 +1383,7 @@ def fetch_fund(code: str, direct_limit_overrides: dict[str, dict]) -> Fund:
         values["three_year"] = number_or_none(data.get("SYL_3Y")) or values.get("three_year")
         values["day_change"] = number_or_none(data.get("RZDF")) or values["day_change"]
         notes.append("基础行情/限额/规模: 东方财富移动接口")
-    except (URLError, TimeoutError, json.JSONDecodeError, OSError) as exc:
+    except (URLError, TimeoutError, json.JSONDecodeError, OSError, InvalidBaseData) as exc:
         notes.append(f"基础行情/限额/规模: 回退截图校准值 ({exc.__class__.__name__})")
 
     agency_override = AGENCY_LIMIT_OVERRIDES.get(code)
