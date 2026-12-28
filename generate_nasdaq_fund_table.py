@@ -7,9 +7,10 @@ import argparse
 import time
 from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
+from email.utils import parsedate_to_datetime
 from pathlib import Path
 from typing import Optional
-from urllib.error import URLError
+from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
 
@@ -1312,14 +1313,41 @@ class InvalidBaseData(ValueError):
     """The base endpoint returned no usable fund data."""
 
 
+class BaseSourceUnavailable(RuntimeError):
+    """The endpoint refused access or requested a pause beyond this run's budget."""
+
+
+BASE_SOURCE_UNAVAILABLE_EXIT = 3
+BASE_RETRY_DELAYS = (5, 15, 30, 60)
+BASE_MAX_RETRY_AFTER = 120
+BASE_TRANSIENT_HTTP = {408, 429, 500, 502, 503, 504}
+
+
+def retry_after_seconds(error: HTTPError) -> int | None:
+    value = error.headers.get("Retry-After") if error.headers else None
+    if not value:
+        return None
+    value = value.strip()
+    try:
+        if value.isascii() and value.isdigit():
+            return int(value)
+        date = parsedate_to_datetime(value)
+        if date.tzinfo is None:
+            date = date.replace(tzinfo=timezone.utc)
+        return max(0, math.ceil((date - datetime.now(timezone.utc)).total_seconds()))
+    except (ValueError, TypeError, OverflowError):
+        return None
+
+
 def fetch_base_data(code: str) -> dict:
     url = (
         "https://fundmobapi.eastmoney.com/FundMApi/FundBaseTypeInformation.ashx"
         f"?FCODE={code}&deviceid=Wap&plat=Wap&product=EFund&version=2.0.0"
     )
-    # One bounded retry loop covers both transport failures and invalid responses.
-    # fetch_text normally retries network errors itself; disable nested retries here.
-    for attempt in range(5):
+    total = len(BASE_RETRY_DELAYS) + 1
+    # Retry only temporarily unavailable requests; stop the run on explicit
+    # access denial or a rate-limit pause we cannot honor within our budget.
+    for attempt in range(total):
         try:
             payload = first_json_object(fetch_text(url, attempts=1))
             data = payload.get("Datas") if isinstance(payload, dict) else None
@@ -1328,15 +1356,32 @@ def fetch_base_data(code: str) -> dict:
             if not all(isinstance(data.get(key), str) and data[key].strip()
                        for key in ("SHORTNAME", "SGZT")):
                 raise InvalidBaseData("missing fund name or subscription status")
+            if attempt:
+                print(f"base_data {code}: recovered on attempt {attempt + 1}/{total}", flush=True)
             return data
         except (URLError, TimeoutError, json.JSONDecodeError, OSError, InvalidBaseData) as exc:
-            print(
-                f"base_data {code}: attempt {attempt + 1}/5 failed ({type(exc).__name__})",
-                file=sys.stderr, flush=True,
-            )
-            if attempt == 4:
+            detail = f"HTTP {exc.code}" if isinstance(exc, HTTPError) else type(exc).__name__
+            print(f"base_data {code}: attempt {attempt + 1}/{total} failed ({detail})",
+                  file=sys.stderr, flush=True)
+            if isinstance(exc, HTTPError):
+                if exc.code in (401, 403):
+                    raise BaseSourceUnavailable(f"base_data {code}: {detail}; access denied, stop refresh") from None
+                if exc.code not in BASE_TRANSIENT_HTTP:
+                    raise
+                retry_after = retry_after_seconds(exc)
+                if retry_after is not None and retry_after > BASE_MAX_RETRY_AFTER:
+                    raise BaseSourceUnavailable(f"base_data {code}: {detail}; Retry-After exceeds {BASE_MAX_RETRY_AFTER}s budget, stop refresh") from None
+                if attempt == total - 1 and (exc.code == 429 or retry_after is not None):
+                    raise BaseSourceUnavailable(f"base_data {code}: {detail}; retry budget exhausted, stop refresh") from None
+            else:
+                retry_after = None
+            if attempt == total - 1:
                 raise
-            time.sleep(2 ** attempt)
+            delay = max(BASE_RETRY_DELAYS[attempt], retry_after or 0)
+            if isinstance(exc, HTTPError) and exc.code == 429:
+                delay = max(delay, 30)
+            print(f"base_data {code}: retry in {delay}s", file=sys.stderr, flush=True)
+            time.sleep(delay)
     raise AssertionError("unreachable")
 
 
@@ -5217,7 +5262,24 @@ def run() -> int:
     funds = []
     for code in FUND_CODES:
         print(f"fetch {code}...", flush=True)
-        funds.append(fetch_fund(code, direct_limit_overrides))
+        try:
+            funds.append(fetch_fund(code, direct_limit_overrides))
+        except BaseSourceUnavailable as exc:
+            print(str(exc), file=sys.stderr, flush=True)
+            return BASE_SOURCE_UNAVAILABLE_EXIT
+
+    # Keep the last complete local outputs too, not only the last GitHub release.
+    checks = build_source_health(funds)["checks"]
+    incomplete = False
+    for key, check in checks.items():
+        failed = check["failed_codes"]
+        if failed:
+            incomplete = True
+            print(f"source health {key} expected {len(FUND_CODES)}/{len(FUND_CODES)}, "
+                  f"got {check['success_count']}/{len(FUND_CODES)}; failed={failed}",
+                  file=sys.stderr, flush=True)
+    if incomplete:
+        return BASE_SOURCE_UNAVAILABLE_EXIT
 
     cards = score_cards(funds)
     execution_alerts = build_execution_alerts(funds, previous_snapshot)

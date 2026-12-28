@@ -5,6 +5,9 @@ import time
 from pathlib import Path
 
 
+from generate_nasdaq_fund_table import BASE_SOURCE_UNAVAILABLE_EXIT
+
+
 ROOT = Path(__file__).resolve().parent
 GENERATOR = ROOT / "generate_nasdaq_fund_table.py"
 PREPARE_PAGES = ROOT / "prepare_github_pages.py"
@@ -13,7 +16,7 @@ VALIDATOR = ROOT / "validate_refresh_outputs.py"
 COMMIT_GUARD = ROOT / "should_commit_refresh.py"
 
 
-def run_step(args: list[str], *, retries: int = 0) -> None:
+def run_step(args: list[str], *, retries: int = 0, stop_on_exit_codes: tuple[int, ...] = ()) -> None:
     last_error: subprocess.CalledProcessError | None = None
     for attempt in range(retries + 1):
         try:
@@ -21,6 +24,8 @@ def run_step(args: list[str], *, retries: int = 0) -> None:
             return
         except subprocess.CalledProcessError as exc:
             last_error = exc
+            if exc.returncode in stop_on_exit_codes:
+                raise
             if attempt < retries:
                 time.sleep(10)
     assert last_error is not None
@@ -29,7 +34,7 @@ def run_step(args: list[str], *, retries: int = 0) -> None:
 
 def main() -> int:
     py_compile.compile(str(GENERATOR), doraise=True)
-    run_step([sys.executable, str(GENERATOR), "--output-dir", str(ROOT)], retries=1)
+    run_step([sys.executable, str(GENERATOR), "--output-dir", str(ROOT)], retries=1, stop_on_exit_codes=(BASE_SOURCE_UNAVAILABLE_EXIT,))
     run_step([sys.executable, str(PREPARE_PAGES)])
     py_compile.compile(str(DB_SYNC), doraise=True)
     run_step([sys.executable, str(DB_SYNC)])
