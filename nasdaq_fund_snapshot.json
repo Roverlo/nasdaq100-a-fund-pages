@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T00:48:33+08:00",
+  "generated_at": "2027-01-01T05:23:57+08:00",
   "source_health": {
     "fund_count": 17,
     "checks": {
@@ -762,9 +762,9 @@
       "status": "定投中",
       "holding_horizon": "long",
       "holding_horizon_text": "长期持有",
-      "investing_tier": "D",
-      "investing_score": 42.6,
-      "investing_rank": 16,
+      "investing_tier": "C",
+      "investing_score": 44.6,
+      "investing_rank": 15,
       "subscription_status": "允许申购",
       "subscription_status_raw": "限大额(单日投资上限5元)",
       "fund_size_billion": 122.81,
@@ -789,22 +789,14 @@
       "tracking_error": 1.0,
       "tracking_avg_error": 2.4,
       "tracking_error_date": "2026-12-30",
-      "free_after_days": 730,
+      "free_after_days": 7,
       "redemption_rules": [
         [
           "<7天",
           1.5
         ],
         [
-          "≥7天-<1年",
-          0.5
-        ],
-        [
-          "≥1年-<2年",
-          0.3
-        ],
-        [
-          "≥2年",
+          "≥7天",
           0.0
         ]
       ],
@@ -1002,7 +994,7 @@
       "holding_horizon": "long",
       "holding_horizon_text": "长期持有",
       "investing_tier": "A",
-      "investing_score": 68.5,
+      "investing_score": 68.3,
       "investing_rank": 6,
       "subscription_status": "允许申购",
       "subscription_status_raw": "限大额(单日投资上限5元)",
@@ -1025,7 +1017,7 @@
       "three_year": -9.14,
       "day_change": -0.69,
       "tracking_index": "纳斯达克100指数",
-      "tracking_error": 1.69,
+      "tracking_error": 1.7,
       "tracking_avg_error": 2.4,
       "tracking_error_date": "2026-12-30",
       "free_after_days": 30,
@@ -1325,9 +1317,9 @@
       "status": "候选",
       "holding_horizon": "long",
       "holding_horizon_text": "长期持有",
-      "investing_tier": "C",
+      "investing_tier": "D",
       "investing_score": 43.4,
-      "investing_rank": 15,
+      "investing_rank": 16,
       "subscription_status": "允许申购",
       "subscription_status_raw": "限大额(单日投资上限10元)",
       "fund_size_billion": 28.82,
