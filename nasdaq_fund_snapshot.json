@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T15:41:02+08:00",
+  "generated_at": "2027-01-02T00:58:55+08:00",
   "source_health": {
     "fund_count": 17,
     "checks": {
@@ -361,8 +361,8 @@
   "tracking_plan": {
     "schema_version": 2,
     "file": "portfolio_tracking.json",
-    "record_count": 193,
-    "latest_date": "2027-01-01",
+    "record_count": 194,
+    "latest_date": "2027-01-02",
     "refresh_policy": "GitHub Actions refreshes the main data three times per Beijing day; portfolio_tracking.json upserts today's record and appends only when the Beijing date changes.",
     "refresh_times_beijing": [
       "08:45",
@@ -380,7 +380,7 @@
       "holding_horizon": "long",
       "holding_horizon_text": "长期持有",
       "investing_tier": "B",
-      "investing_score": 62.2,
+      "investing_score": 61.8,
       "investing_rank": 10,
       "subscription_status": "允许申购",
       "subscription_status_raw": "限大额(单日投资上限5元)",
@@ -435,7 +435,7 @@
       "holding_horizon": "long",
       "holding_horizon_text": "长期持有",
       "investing_tier": "C",
-      "investing_score": 59.9,
+      "investing_score": 59.4,
       "investing_rank": 12,
       "subscription_status": "暂停申购",
       "subscription_status_raw": "暂停申购(单日投资上限5元)",
@@ -485,7 +485,7 @@
       "holding_horizon": "long",
       "holding_horizon_text": "长期持有",
       "investing_tier": "D",
-      "investing_score": 24.4,
+      "investing_score": 23.9,
       "investing_rank": 17,
       "subscription_status": "允许申购",
       "subscription_status_raw": "限大额(单日投资上限2元)",
@@ -574,7 +574,7 @@
       "holding_horizon": "long",
       "holding_horizon_text": "长期持有",
       "investing_tier": "D",
-      "investing_score": 45.2,
+      "investing_score": 44.9,
       "investing_rank": 16,
       "subscription_status": "允许申购",
       "subscription_status_raw": "限大额(单日投资上限10元)",
@@ -600,22 +600,14 @@
       "tracking_error": 2.32,
       "tracking_avg_error": 2.4,
       "tracking_error_date": "2026-12-30",
-      "free_after_days": 90,
+      "free_after_days": 7,
       "redemption_rules": [
         [
           "<7天",
           1.5
         ],
         [
-          "7-30天",
-          0.5
-        ],
-        [
-          "30-90天",
-          0.3
-        ],
-        [
-          "≥90天",
+          "≥7天",
           0.0
         ]
       ],
@@ -632,7 +624,7 @@
       "holding_horizon": "long",
       "holding_horizon_text": "长期持有",
       "investing_tier": "B",
-      "investing_score": 65.5,
+      "investing_score": 65.0,
       "investing_rank": 8,
       "subscription_status": "暂停申购",
       "subscription_status_raw": "暂停申购(单日投资上限10元)",
@@ -682,7 +674,7 @@
       "holding_horizon": "long",
       "holding_horizon_text": "长期持有",
       "investing_tier": "B",
-      "investing_score": 67.1,
+      "investing_score": 66.6,
       "investing_rank": 7,
       "subscription_status": "允许申购",
       "subscription_status_raw": "限大额(单日投资上限2元)",
@@ -764,7 +756,7 @@
       "holding_horizon_text": "长期持有",
       "investing_tier": "C",
       "investing_score": 45.8,
-      "investing_rank": 14,
+      "investing_rank": 15,
       "subscription_status": "允许申购",
       "subscription_status_raw": "限大额(单日投资上限5元)",
       "fund_size_billion": 122.81,
@@ -813,7 +805,7 @@
       "holding_horizon": "long",
       "holding_horizon_text": "长期持有",
       "investing_tier": "B",
-      "investing_score": 62.1,
+      "investing_score": 61.6,
       "investing_rank": 11,
       "subscription_status": "暂停申购",
       "subscription_status_raw": "暂停申购(单日投资上限1元)",
@@ -913,7 +905,7 @@
       "holding_horizon": "long",
       "holding_horizon_text": "长期持有",
       "investing_tier": "B",
-      "investing_score": 64.7,
+      "investing_score": 64.2,
       "investing_rank": 9,
       "subscription_status": "暂停申购",
       "subscription_status_raw": "暂停申购(单日投资上限10元)",
@@ -994,7 +986,7 @@
       "holding_horizon": "long",
       "holding_horizon_text": "长期持有",
       "investing_tier": "A",
-      "investing_score": 67.6,
+      "investing_score": 67.1,
       "investing_rank": 6,
       "subscription_status": "允许申购",
       "subscription_status_raw": "限大额(单日投资上限5元)",
@@ -1048,7 +1040,7 @@
       "holding_horizon": "long",
       "holding_horizon_text": "长期持有",
       "investing_tier": "A",
-      "investing_score": 70.2,
+      "investing_score": 69.8,
       "investing_rank": 5,
       "subscription_status": "暂停申购",
       "subscription_status_raw": "暂停申购(单日投资上限100元)",
@@ -1106,7 +1098,7 @@
       "holding_horizon": "long",
       "holding_horizon_text": "长期持有",
       "investing_tier": "A",
-      "investing_score": 74.9,
+      "investing_score": 74.5,
       "investing_rank": 4,
       "subscription_status": "暂停申购",
       "subscription_status_raw": "暂停申购",
@@ -1206,7 +1198,7 @@
       "holding_horizon": "long",
       "holding_horizon_text": "长期持有",
       "investing_tier": "C",
-      "investing_score": 55.4,
+      "investing_score": 54.9,
       "investing_rank": 13,
       "subscription_status": "暂停申购",
       "subscription_status_raw": "暂停申购(单日投资上限100元)",
@@ -1241,6 +1233,22 @@
         [
           "≥7天",
           0.0
+        ],
+        [
+          "<7天",
+          1.5
+        ],
+        [
+          "7-30天",
+          1.0
+        ],
+        [
+          "30-180天",
+          0.5
+        ],
+        [
+          "≥180天",
+          0.0
         ]
       ],
       "source_notes": [
@@ -1256,7 +1264,7 @@
       "holding_horizon": "long",
       "holding_horizon_text": "长期持有",
       "investing_tier": "A",
-      "investing_score": 76.4,
+      "investing_score": 77.9,
       "investing_rank": 3,
       "subscription_status": "暂停申购",
       "subscription_status_raw": "暂停申购(单日投资上限10元)",
@@ -1282,22 +1290,14 @@
       "tracking_error": 1.56,
       "tracking_avg_error": 2.4,
       "tracking_error_date": "2026-12-30",
-      "free_after_days": 730,
+      "free_after_days": 7,
       "redemption_rules": [
         [
           "<等于6天",
           1.5
         ],
         [
-          "≥7天-<等于364天",
-          0.5
-        ],
-        [
-          "≥365天-<等于729天",
-          0.25
-        ],
-        [
-          "≥730天",
+          "≥7天",
           0.0
         ]
       ],
@@ -1314,8 +1314,8 @@
       "holding_horizon": "long",
       "holding_horizon_text": "长期持有",
       "investing_tier": "C",
-      "investing_score": 45.4,
-      "investing_rank": 15,
+      "investing_score": 47.4,
+      "investing_rank": 14,
       "subscription_status": "允许申购",
       "subscription_status_raw": "限大额(单日投资上限10元)",
       "fund_size_billion": 28.82,
@@ -1327,7 +1327,7 @@
       "direct_limit_source": "直销限额: 国泰基金公告正文，单日每个基金账户累计申购及定投业务金额限制；生效日/公告日: 2026-05-26；公告未区分直销/代销；当前东方财富接口显示暂停申购，能否下单以交易页为准。；https://pdf.dfcfw.com/pdf/H2_AN202605261822869261_1.pdf",
       "direct_limit_confidence": "official_disclosure_mirror",
       "execution_alert": {},
-      "buy_rate": 0.15,
+      "buy_rate": 0.03,
       "management_fee": 0.8,
       "custody_fee": 0.2,
       "sales_fee": 0.0,
