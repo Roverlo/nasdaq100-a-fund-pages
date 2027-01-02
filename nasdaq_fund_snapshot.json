@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-02T15:13:05+08:00",
+  "generated_at": "2027-01-02T23:54:05+08:00",
   "source_health": {
     "fund_count": 17,
     "checks": {
@@ -115,38 +115,6 @@
         "current_text": "50元",
         "label": ""
       }
-    },
-    "019736": {
-      "code": "019736",
-      "detected_at": "2026-12-30T15:22:53+08:00",
-      "previous_generated_at": "2026-12-30T05:50:07+08:00",
-      "retention_hours": 72,
-      "retained_until": "2027-01-02T15:22:53+08:00",
-      "summary": [
-        "暂停申购"
-      ],
-      "subscription": {
-        "direction": "paused",
-        "previous": "允许申购",
-        "current": "暂停申购",
-        "label": "暂停申购"
-      },
-      "agency_limit": {
-        "direction": "",
-        "previous": 10.0,
-        "current": 10.0,
-        "previous_text": "10元",
-        "current_text": "10元",
-        "label": ""
-      },
-      "direct_limit": {
-        "direction": "",
-        "previous": 10.0,
-        "current": 10.0,
-        "previous_text": "10元",
-        "current_text": "10元",
-        "label": ""
-      }
     }
   },
   "change_alerts": {
@@ -211,38 +179,6 @@
         "current": 50.0,
         "previous_text": "50元",
         "current_text": "50元",
-        "label": ""
-      }
-    },
-    "019736": {
-      "code": "019736",
-      "detected_at": "2026-12-30T15:22:53+08:00",
-      "previous_generated_at": "2026-12-30T05:50:07+08:00",
-      "retention_hours": 72,
-      "retained_until": "2027-01-02T15:22:53+08:00",
-      "summary": [
-        "暂停申购"
-      ],
-      "subscription": {
-        "direction": "paused",
-        "previous": "允许申购",
-        "current": "暂停申购",
-        "label": "暂停申购"
-      },
-      "agency_limit": {
-        "direction": "",
-        "previous": 10.0,
-        "current": 10.0,
-        "previous_text": "10元",
-        "current_text": "10元",
-        "label": ""
-      },
-      "direct_limit": {
-        "direction": "",
-        "previous": 10.0,
-        "current": 10.0,
-        "previous_text": "10元",
-        "current_text": "10元",
         "label": ""
       }
     }
@@ -380,7 +316,7 @@
       "holding_horizon": "long",
       "holding_horizon_text": "长期持有",
       "investing_tier": "B",
-      "investing_score": 61.8,
+      "investing_score": 61.7,
       "investing_rank": 10,
       "subscription_status": "允许申购",
       "subscription_status_raw": "限大额(单日投资上限5元)",
@@ -485,7 +421,7 @@
       "holding_horizon": "long",
       "holding_horizon_text": "长期持有",
       "investing_tier": "D",
-      "investing_score": 23.9,
+      "investing_score": 27.9,
       "investing_rank": 17,
       "subscription_status": "允许申购",
       "subscription_status_raw": "限大额(单日投资上限2元)",
@@ -529,7 +465,7 @@
           "label": ""
         }
       },
-      "buy_rate": 0.12,
+      "buy_rate": 0.03,
       "management_fee": 0.8,
       "custody_fee": 0.2,
       "sales_fee": 0.0,
@@ -542,22 +478,14 @@
       "tracking_error": 1.04,
       "tracking_avg_error": 2.4,
       "tracking_error_date": "2026-12-30",
-      "free_after_days": 730,
+      "free_after_days": 7,
       "redemption_rules": [
         [
           "<7天",
           1.5
         ],
         [
-          "≥7天-<1年",
-          0.5
-        ],
-        [
-          "≥1年-<2年",
-          0.25
-        ],
-        [
-          "≥2年",
+          "≥7天",
           0.0
         ]
       ],
@@ -917,38 +845,7 @@
       "direct_limit": 10.0,
       "direct_limit_source": "直销限额: 宝盈基金公告正文，A/C人民币份额申购含定投限制金额；生效日/公告日: 2026-06-11；公告未区分直销/代销；A/C均为10元。；https://pdf.dfcfw.com/pdf/H2_AN202606101823409504_1.pdf",
       "direct_limit_confidence": "official_disclosure_mirror",
-      "execution_alert": {
-        "code": "019736",
-        "detected_at": "2026-12-30T15:22:53+08:00",
-        "previous_generated_at": "2026-12-30T05:50:07+08:00",
-        "retention_hours": 72,
-        "retained_until": "2027-01-02T15:22:53+08:00",
-        "summary": [
-          "暂停申购"
-        ],
-        "subscription": {
-          "direction": "paused",
-          "previous": "允许申购",
-          "current": "暂停申购",
-          "label": "暂停申购"
-        },
-        "agency_limit": {
-          "direction": "",
-          "previous": 10.0,
-          "current": 10.0,
-          "previous_text": "10元",
-          "current_text": "10元",
-          "label": ""
-        },
-        "direct_limit": {
-          "direction": "",
-          "previous": 10.0,
-          "current": 10.0,
-          "previous_text": "10元",
-          "current_text": "10元",
-          "label": ""
-        }
-      },
+      "execution_alert": {},
       "buy_rate": 0.12,
       "management_fee": 0.5,
       "custody_fee": 0.15,
@@ -1040,7 +937,7 @@
       "holding_horizon": "long",
       "holding_horizon_text": "长期持有",
       "investing_tier": "A",
-      "investing_score": 69.8,
+      "investing_score": 68.8,
       "investing_rank": 5,
       "subscription_status": "暂停申购",
       "subscription_status_raw": "暂停申购(单日投资上限100元)",
@@ -1232,22 +1129,6 @@
         ],
         [
           "≥7天",
-          0.0
-        ],
-        [
-          "<7天",
-          1.5
-        ],
-        [
-          "7-30天",
-          1.0
-        ],
-        [
-          "30-180天",
-          0.5
-        ],
-        [
-          "≥180天",
           0.0
         ]
       ],
